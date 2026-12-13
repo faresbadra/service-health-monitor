@@ -23,7 +23,7 @@ FastAPI Control Plane (app/main.py)
 - **`app/incidents.py`**: Opens incidents after consecutive failures and resolves them automatically upon recovery.
 - **`app/main.py`**: Exposes REST endpoints for service registration, on-demand probing, stats, and incident tracking.
 ```
-
+```
 
 ## Quickstart (Docker)
 
