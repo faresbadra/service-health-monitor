@@ -12,10 +12,10 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -28,7 +28,7 @@ jobs:
           g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic cpp_probe/tcp_probe.cpp -o cpp_probe/tcp_probe
 
       - name: Run PyTest suite
-        run: pytest -v
+        run: python3 -m pytest -v
 
       - name: Verify Docker image build
         run: docker build -t service-health-monitor:ci .
