@@ -1,4 +1,4 @@
-# service-health-monitor
+# Service Health Monitor
 Containerized HTTP/TCP service health monitor with a C++17 socket latency probe, FastAPI REST API, SQL metrics, and incident webhooks.
 
 ![CI](https://github.com/farseba/service-health-monitor/actions/workflows/ci.yml/badge.svg)
