@@ -1,0 +1,17 @@
+services:
+  health-monitor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: service-health-monitor
+    ports:
+      - "8000:8000"
+    volumes:
+      - monitor_data:/data
+    environment:
+      HEALTH_MONITOR_DB: /data/health_monitor.db
+      HEALTH_MONITOR_PROBE_BIN: /app/cpp_probe/tcp_probe
+    restart: unless-stopped
+
+volumes:
+  monitor_data:

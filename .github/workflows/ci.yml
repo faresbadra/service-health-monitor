@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build C++17 TCP probe
+        run: |
+          mkdir -p cpp_probe
+          g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic cpp_probe/tcp_probe.cpp -o cpp_probe/tcp_probe
+
+      - name: Run PyTest suite
+        run: pytest -v
+
+      - name: Verify Docker image build
+        run: docker build -t service-health-monitor:ci .
