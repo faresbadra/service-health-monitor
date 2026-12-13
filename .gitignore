@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Custom project rules (SQLite & C++ compiled binaries)
+*.db
+*.sqlite3
+*.o
+cpp_probe/tcp_probe
