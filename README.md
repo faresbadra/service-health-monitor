@@ -15,6 +15,8 @@ FastAPI Control Plane (app/main.py)
        ├──► Subprocess Runner (app/probe_runner.py) ──► C++17 TCP Probe (cpp_probe/tcp_probe)
        ├──► SQLite Persistence (app/db.py)
        └──► Incident State Machine (app/incidents.py)
+```
+
 - **`cpp_probe/tcp_probe.cpp`**: Opens a non-blocking POSIX TCP socket (`O_NONBLOCK` + `select`/`poll`), enforces connection timeouts, checks `SO_ERROR`, and prints JSON latency/reachability output.
 - **`app/probe_runner.py`**: Executes the compiled C++ probe binary via `subprocess`, validates stdout JSON, and handles timeouts safely.
 - **`app/db.py`**: Manages SQLite tables for monitored services, probe history, and incidents.
