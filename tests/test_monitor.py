@@ -98,3 +98,7 @@ def test_fastapi_endpoints(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
         assert metrics.status_code == 200
         assert metrics.json()["summary"]["sample_count"] == 1
         assert metrics.json()["summary"]["uptime_pct"] == 100.0
+def test_unknown_service_returns_404():
+    client = TestClient(app)
+    response = client.get("/services/99999")
+    assert response.status_code == 404
