@@ -59,6 +59,6 @@ curl http://localhost:8000/incidents
 ```
 
 ## Design Trade-offs & Future Improvements
-- **Subprocess vs. Long-Lived Worker**: Spawning `tcp_probe` per check isolates socket errors cleanly; at high scale, a long-lived worker or thread pool would reduce process spawn overhead.
-- **SQLite vs. PostgreSQL**: SQLite keeps deployment zero-dependency for a single node; multi-instance deployments would switch to PostgreSQL.
+- **Subprocess vs. Long-Lived Worker**: Spawning `tcp_probe` per check isolates socket errors cleanly at high scale, a long-lived worker or thread pool would reduce process spawn overhead.
+- **SQLite vs. PostgreSQL**: SQLite keeps deployment zero-dependency for a single node multi-instance deployments would switch to PostgreSQL.
 - **Next Steps**: Background periodic scheduler, Prometheus `/metrics` export, and webhook alerting on incident open/resolve.
