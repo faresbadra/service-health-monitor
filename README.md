@@ -1,6 +1,6 @@
-# Containerized TCP service health monitor with a C++17 non-blocking POSIX socket latency probe, FastAPI REST API, SQLite persistence, and automated incident lifecycle tracking.
+# Containerized TCP service health monitor with a C++17 non-blocking POSIX socket latency probe, FastAPI REST API, SQLite persistence, and automated incident lifecycle tracking.![CI](https://github.com/faresbadra/service-health-monitor/actions/workflows/ci.yml/badge.svg)
 
-![CI](https://github.com/faresbadra/service-health-monitor/actions/workflows/ci.yml/badge.svg)
+
 
 A polyglot service health monitoring system combining a **C++17 non-blocking POSIX TCP probe** with a **Python FastAPI control plane**, **SQLite persistence**, and an **automated incident lifecycle state machine**.
 
